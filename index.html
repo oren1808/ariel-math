@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>אריאל מתאמן למבחן</title>
+<meta name="claude:search" content="כולל חזרה קצרה עם דוגמאות פתורות לכל נושא, ושמירת התשובות בגיליון של ההורה. אפליקציית תרגול במתמטיקה לחטיבת ביניים בעברית לקראת מבחן מסכם. בוחרים נושא (אחוזים ויחס, סטטיסטיקה, משוואות, גליל, מערכת צירים ופיתגורס) ופותרים שאלות שנוצרות מחדש בכל פעם, עם רמז ופתרון מלא. יש גם מבחן מעורב של 10 שאלות עם ציון לפי נושא. עיצוב בהשראת לוח מחיק, כחול ואדום.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f5fb,#0e1424);--card:light-dark(#fff,#161f35);--ink:light-dark(#14213d,#e7ecf7);--mut:light-dark(#5b6785,#9aa6c2);--blue:light-dark(#1c3fa8,#86a8ff);--band:light-dark(#1c3fa8,#15245a);--red:light-dark(#d62839,#ff6b78);--ok:light-dark(#127a4a,#4fd49a);--line:light-dark(#dfe4f0,#2a3553);--fill:light-dark(#e8eefc,#1d2a4d);--fill2:light-dark(#cbd9fb,#2c3f73);--on:light-dark(#fff,#0e1424)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+button,input{font:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:0;padding:0 18px;font-weight:500}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+main{max-width:760px;margin:0 auto;padding:0 16px 48px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--band);color:#fff;padding:26px 16px 28px}
+header .in{max-width:760px;margin:0 auto;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1{font-size:clamp(30px,7vw,44px);line-height:1.05;margin:0;font-weight:800}
+header p{margin:8px 0 0;opacity:.88}
+.cd{background:#fff;color:#1c3fa8;border-radius:16px;padding:10px 18px;text-align:center;line-height:1.15}
+.cd b{display:block;font-size:36px;color:#d62839}
+.sync{font-size:14px;opacity:.8!important;margin-top:4px!important}
+</style>
+<header><div class="in"><div><h1>אריאל מתאמן למבחן</h1><p>מבחן מסכם במתמטיקה · יום ג׳, 5.1.2027</p><p class="sync" id="sync"></p></div><div class="cd"><b id="days"></b><span id="dlab">ימים למבחן</span></div></div></header>
+
+<main>
+<style>
+.exam{width:100%;background:var(--red);color:#fff;font-size:19px;padding:16px 20px;margin-top:22px;display:flex;justify-content:space-between;align-items:center;min-height:60px}
+.h2{font-size:20px;margin:26px 0 10px;font-weight:700}
+.tops{display:grid;gap:12px}
+.top{width:100%;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;text-align:start;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:16px;border-radius:16px;font-weight:400}
+.top .n{width:44px;height:44px;border-radius:50%;border:2px solid var(--blue);color:var(--blue);display:grid;place-items:center;font-weight:700;font-size:20px}
+.top .t{display:block;font-size:19px;font-weight:700}
+.top .s{display:block;color:var(--mut);font-size:15px;margin:2px 0 10px}
+.pg{display:block;height:8px;background:var(--fill);border-radius:4px;overflow:hidden}
+.pg i{display:block;height:100%;background:var(--blue)}
+.pt{display:block;font-size:14px;color:var(--mut);margin-top:5px}
+.acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.sm{min-height:44px!important;font-size:16px!important;flex:1 1 130px!important}
+.note{display:inline-block;font-size:13px;background:light-dark(#fde7ea,#3a1d27);color:var(--red);border-radius:6px;padding:1px 8px;margin-inline-start:8px;vertical-align:middle;font-weight:500}
+.foot{color:var(--mut);font-size:14px;margin-top:22px}
+.link{background:none;color:var(--mut);text-decoration:underline;padding:0 4px;font-size:14px}
+</style>
+<section id="home">
+ <button class="exam" id="exam"><span>מבחן מעורב · 10 שאלות מכל הנושאים</span><span>←</span></button>
+ <div class="h2">או תרגול לפי נושא</div>
+ <div class="tops" id="tops"></div>
+ <p class="foot">כל שאלה נוצרת מחדש, אז אפשר לתרגל בלי סוף. על כל טעות מקבלים פתרון מלא, שלב אחרי שלב. <button class="link" id="reset">איפוס התקדמות</button></p>
+</section>
+
+<style>
+.bar{display:flex;justify-content:space-between;align-items:center;margin:16px 0 10px;gap:8px}
+.ghost{background:transparent;color:var(--blue);padding:0 6px}
+#meta{color:var(--mut);font-size:15px}
+.qc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.tag{color:var(--blue);font-weight:700;font-size:15px;margin:0}
+#qtext{font-size:20px;line-height:1.55;margin:8px 0 14px;font-weight:500}
+.fig{display:block;width:100%;max-width:330px;margin:0 auto 12px;height:auto;color:var(--ink)}
+.eq{font-size:clamp(22px,6vw,28px);text-align:center;font-weight:700;margin:4px 0 16px}
+.gl{stroke:var(--line)}.ax{stroke:var(--ink);stroke-width:1.5}
+.muted{fill:var(--mut);font-size:12px;font-family:Rubik,sans-serif}
+.br{fill:var(--blue)}
+.lb{fill:var(--ink);font:700 15px Rubik,sans-serif;paint-order:stroke;stroke:var(--card);stroke-width:4px}
+.sh{fill:var(--fill);stroke:var(--ink);stroke-width:2}.sh2{fill:var(--fill2);stroke:var(--ink);stroke-width:2}
+.shp{fill:var(--fill2);fill-opacity:.7;stroke:var(--blue);stroke-width:2}
+.acc{stroke:var(--red);stroke-width:2.5}.dot{fill:var(--red)}
+.ft{border-collapse:collapse;margin:0 auto 14px;font-size:16px}
+.ft th,.ft td{border:1px solid var(--line);padding:8px 12px;text-align:center}
+.ft th{background:var(--fill);font-weight:500;white-space:nowrap}
+#pin{color:var(--mut);font-size:14px;margin:0 0 6px}
+.row{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+#ans{flex:1 1 140px;min-height:54px;font-size:20px;padding:0 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);direction:ltr;text-align:right}
+#ans:focus{border-color:var(--blue)}
+#neg{background:var(--fill);color:var(--ink);font-size:20px;width:54px;min-height:54px;padding:0}
+#unit{color:var(--mut);font-size:16px}
+.pri{background:var(--blue);color:var(--on);flex:1 1 120px;font-size:18px;min-height:52px}
+.sec{background:var(--fill);color:var(--blue);flex:0 1 auto;min-height:52px}
+#hint{background:var(--fill);border-radius:12px;padding:10px 14px;margin-top:12px}
+#fb{margin:16px 0 0;font-weight:700;font-size:19px}
+#fb.ok{color:var(--ok)}#fb.no{color:var(--red)}
+#solw{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+#solw p{margin:0;font-weight:700}
+#sol{margin:6px 0 0;padding-inline-start:22px}#sol li{margin:7px 0}
+#next{width:100%;margin-top:14px}
+</style>
+<section id="quiz" hidden>
+ <div class="bar"><button class="ghost" id="back">→ חזרה</button><span id="meta"></span></div>
+ <div class="qc">
+  <p class="tag" id="qtag"></p>
+  <p id="qtext"></p>
+  <div id="qfig"></div>
+  <p id="pin" hidden>אפשר לחשב עם π ≈ 3.14 ולעגל.</p>
+  <form id="af" autocomplete="off">
+   <div class="row"><button type="button" id="neg" aria-label="החלפת סימן">±</button><input id="ans" inputmode="decimal" placeholder="התשובה שלך" aria-label="התשובה שלך"><span id="unit"></span></div>
+   <div class="row"><button class="pri" id="chk" type="submit">בדיקה</button><button type="button" class="sec" id="hintb">רמז</button></div>
+  </form>
+  <div id="hint" hidden></div>
+  <p id="fb" hidden></p>
+  <div id="solw" hidden><p>הפתרון:</p><ol id="sol"></ol></div>
+  <button class="pri" id="next" hidden>שאלה הבאה ←</button>
+ </div>
+</section>
+
+<style>
+.big{font-size:64px;font-weight:800;color:var(--blue);line-height:1;margin:10px 0 18px}
+.big small{font-size:28px;color:var(--mut)}
+.sr{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+#sadv{font-weight:500;margin:16px 0 4px}
+</style>
+<section id="sum" hidden>
+ <div class="bar"><span></span></div>
+ <div class="qc">
+  <p class="tag">תוצאות המבחן המעורב</p>
+  <div class="big" id="score"></div>
+  <div id="srows"></div>
+  <p id="sadv"></p>
+  <div class="row"><button class="pri" id="again">מבחן חדש</button><button class="sec" id="home2">לדף הבית</button></div>
+ </div>
+</section>
+
+<style>
+.rv h3{font-size:18px;margin:22px 0 4px;color:var(--blue)}
+.rv p{margin:4px 0}
+.ex{background:var(--fill);border-radius:12px;padding:10px 14px;margin:8px 0}
+.ex ol{margin:4px 0 0;padding-inline-start:20px}.ex li{margin:3px 0}
+.trap{border:2px solid var(--red);border-radius:12px;padding:10px 14px;margin:18px 0 4px}
+.trap b{color:var(--red)}
+.demo{border-top:1px solid var(--line);margin-top:20px;padding-top:12px}
+#demo .ex{margin-top:10px}
+.pp{display:block;width:100%;text-align:start;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0;background:var(--bg);color:var(--ink);font-weight:400}
+.pp b{display:block;font-size:18px}
+.sm2{font-size:14px;color:var(--mut)}
+.att{border-bottom:1px solid var(--line);padding:10px 0}
+.okc{color:var(--ok);font-weight:700}.noc{color:var(--red);font-weight:700}
+</style>
+<section id="learn" hidden>
+ <div class="bar"><button class="ghost" id="lback">→ חזרה</button></div>
+ <div class="qc">
+  <p class="tag">חזרה קצרה</p>
+  <h2 id="lh" style="margin:2px 0 0;font-size:28px;line-height:1.1"></h2>
+  <div id="lbody" class="rv"></div>
+  <div class="demo"><p style="margin:0;font-weight:700">רוצה לראות עוד דוגמה פתורה?</p><div id="demo"></div><div class="row"><button class="sec" id="more">דוגמה נוספת</button><button class="pri" id="lgo">לתרגול ←</button></div></div>
+ </div>
+</section>
+
+
+</main>
+
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const nz=(a,b)=>{let v;do{v=ri(a,b)}while(v===0);return v};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=ri(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const f=n=>{n=Math.round(n*100)/100;if(Object.is(n,-0))n=0;return (n<0?'−':'')+Math.abs(n).toLocaleString('en-US',{maximumFractionDigits:2})};
+const m=s=>`<bdi dir="ltr">${String(s).replace(/-/g,'−')}</bdi>`;
+const par=n=>n<0?`(${n})`:`${n}`;
+const P=(n,x,y)=>m(`${n}(${x}, ${y})`);
+
+/* ---------- 1. אחוזים ויחס ---------- */
+const IT=['חולצה','זוג נעליים','אוזניות','תיק','שעון','מעיל'];
+const PC=[5,10,12,15,20,25,30,40,50,60,75];
+const CX=[{A:'בנים',B:'בנות',Aq:'בנים',Bq:'בנות',w:'בכיתה',u:'תלמידים'},{A:'כדורים האדומים',B:'כדורים הכחולים',Aq:'כדורים אדומים',Bq:'כדורים כחולים',w:'בשקית',u:'כדורים'},{A:'מכוניות הלבנות',B:'מכוניות השחורות',Aq:'מכוניות לבנות',Bq:'מכוניות שחורות',w:'בחניון',u:'מכוניות'}];
+function t1(){
+ const k=ri(0,7),it=pick(IT);
+ if(k<2){const p=pick(PC),s=100/gcd(p,100),n=s*ri(Math.ceil(40/s),Math.floor(600/s)),a=p*n/100;
+  if(k==0)return{text:`כמה הם ${m(p+'%')} מתוך ${m(n)}?`,ans:a,hint:'אחוז אחד הוא החלק ה-100. מחלקים ב-100 ואז כופלים במספר האחוזים.',steps:[`אחוז אחד מ-${m(n)}: ${m(`${n} ÷ 100 = ${f(n/100)}`)}`,`${m(p+'%')}: ${m(`${f(n/100)} × ${p} = ${f(a)}`)}`]};
+  return{text:`כמה אחוזים הם ${m(a)} מתוך ${m(n)}?`,ans:p,unit:'%',hint:'מחלקים את החלק בשלם, ואז כופלים ב-100.',steps:[`חלק ÷ שלם: ${m(`${a} ÷ ${n} = ${f(a/n)}`)}`,`כופלים ב-100: ${m(`${f(a/n)} × 100 = ${p}%`)}`]};}
+ if(k<4){const up=k==2,pr=ri(2,25)*20,p=pick([5,10,15,20,25,30,40,50]),d=pr*p/100,nw=up?pr+d:pr-d,fac=up?1+p/100:1-p/100;
+  return{text:up?`המחיר של ${it} היה ${m(pr)} ₪. המחיר עלה ב-${m(p+'%')}. מה המחיר החדש?`:`המחיר של ${it} הוא ${m(pr)} ₪. במבצע יש הנחה של ${m(p+'%')}. כמה משלמים במבצע?`,ans:nw,unit:'₪',hint:up?'מחשבים כמה שקלים זה האחוז, ומוסיפים למחיר.':'מחשבים כמה שקלים זו ההנחה, ומורידים מהמחיר.',steps:[`${up?'ההתייקרות':'ההנחה'}: ${m(`${pr} × ${p}% = ${f(d)}`)} ₪`,`${up?'מוסיפים':'מורידים'}: ${m(`${pr} ${up?'+':'-'} ${f(d)} = ${f(nw)}`)} ₪`,`דרך קצרה: ${m(`${pr} × ${f(fac)} = ${f(nw)}`)}`]};}
+ if(k==4){const o=ri(2,25)*20,p=pick([10,20,25,40,50]),nw=o*(100-p)/100,one=nw/(100-p);
+  return{text:`אחרי הנחה של ${m(p+'%')}, המחיר של ${it} הוא ${m(nw)} ₪. מה היה המחיר המקורי?`,ans:o,unit:'₪',hint:`זהירות: ${m(nw)} הוא לא 100%. כמה אחוזים מהמחיר נשארו אחרי ההנחה?`,steps:[`אחרי הנחה של ${m(p+'%')} נשארים ${m((100-p)+'%')} מהמחיר`,`${m(`${100-p}% = ${nw}`)}, לכן ${m(`1% = ${nw} ÷ ${100-p} = ${f(one)}`)}`,`${m(`100% = ${f(one)} × 100 = ${o}`)} ₪`]};}
+ if(k==5){const o=pick([40,60,80,120,160,200,240,400]),p=pick([10,20,25,50,75]),up=Math.random()<.5,d=o*p/100,nw=up?o+d:o-d;
+  return{text:`המחיר של ${it} ${up?'עלה':'ירד'} מ-${m(o)} ₪ ל-${m(nw)} ₪. בכמה אחוזים ${up?'עלה':'ירד'} המחיר?`,ans:p,unit:'%',hint:'מחלקים את ההפרש במחיר המקורי (הישן), לא בחדש.',steps:[`ההפרש: ${m(`${Math.max(o,nw)} - ${Math.min(o,nw)} = ${f(d)}`)}`,`מחלקים במחיר המקורי: ${m(`${f(d)} ÷ ${o} = ${f(d/o)}`)}`,`כופלים ב-100: ${m(p+'%')}`]};}
+ const [a,b]=pick([[1,2],[2,3],[3,4],[3,5],[2,5],[4,5],[1,3],[5,7],[2,7]]),K=ri(2,8),c=pick(CX);
+ const intro=`היחס בין ה${c.A} ל${c.B} ${c.w} הוא ${m(a)} ל-${m(b)}.`;
+ if(k==6)return{text:`${intro} ${c.w} יש בסך הכול ${m((a+b)*K)} ${c.u}. כמה ${c.Bq} יש?`,ans:b*K,hint:'כמה "חלקים" יש בסך הכול? מחלקים את הכמות הכללית במספר החלקים.',steps:[`סך החלקים: ${m(`${a} + ${b} = ${a+b}`)}`,`כל חלק שווה: ${m(`${(a+b)*K} ÷ ${a+b} = ${K}`)}`,`${c.Bq}: ${m(`${b} × ${K} = ${b*K}`)}`]};
+ return{text:`${intro} יש ${m(a*K)} ${c.Aq}. כמה ${c.Bq} יש?`,ans:b*K,hint:`${m(a)} חלקים הם ${m(a*K)}. כמה זה חלק אחד?`,steps:[`${m(a)} חלקים = ${m(a*K)}, לכן חלק אחד: ${m(`${a*K} ÷ ${a} = ${K}`)}`,`${c.Bq}: ${m(`${b} × ${K} = ${b*K}`)}`]};
+}
+
+/* ---------- 2. סטטיסטיקה ---------- */
+function bars(c,v){const top=15,bot=175,sc=(bot-top)/12;let g='';
+ for(let t=0;t<=12;t++){const y=bot-t*sc;g+=`<line x1="36" x2="312" y1="${y}" y2="${y}" class="gl"/>`;if(t%2==0)g+=`<text x="28" y="${y+4}" class="muted" text-anchor="end">${t}</text>`}
+ const bw=34,gap=(312-40)/c.length;
+ c.forEach((n,i)=>{const x=40+gap*i+(gap-bw)/2,h=v[i]*sc;g+=`<rect x="${x}" y="${bot-h}" width="${bw}" height="${h}" rx="3" class="br"/><text x="${x+bw/2}" y="${bot+19}" text-anchor="middle" class="muted" style="font-size:13px">${n}</text>`});
+ return `<svg class="fig" viewBox="0 0 320 200" dir="ltr" style="max-width:420px">${g}<line x1="36" x2="312" y1="${bot}" y2="${bot}" class="ax"/></svg>`}
+const pc=n=>n==1?'פעם אחת':`${n} פעמים`;
+function t2(){
+ const k=ri(0,6);
+ if(k==0){const n=pick([5,6]),a=Array.from({length:n},()=>ri(55,100));a[n-1]-=sum(a)%n;const s=sum(a);
+  return{text:`הציונים של ${n} תלמידים במבחן: ${m(a.join(', '))}. מה הממוצע?`,ans:s/n,hint:'מחברים את כל הציונים ומחלקים במספר הציונים.',steps:[`סכום: ${m(`${a.join(' + ')} = ${s}`)}`,`מחלקים ב-${n}: ${m(`${s} ÷ ${n} = ${s/n}`)}`]};}
+ if(k==1){const n=pick([5,6,7]),a=Array.from({length:n},()=>ri(3,40)),s=[...a].sort((x,y)=>x-y);let md,st;
+  if(n%2){md=s[(n-1)/2];st=`יש ${n} מספרים, האמצעי נמצא במקום ה-${(n+1)/2}: ${m(md)}`}
+  else{const p=s[n/2-1],q=s[n/2];md=(p+q)/2;st=`יש ${n} מספרים, ולכן שני אמצעיים: ${m(p)} ו-${m(q)}. החציון הוא הממוצע שלהם: ${m(`(${p} + ${q}) ÷ 2 = ${f(md)}`)}`}
+  return{text:`כמה דקות חיכה כל אחד מ-${n} חברים לאוטובוס: ${m(a.join(', '))}. מה החציון?`,ans:md,hint:'קודם מסדרים את המספרים מהקטן לגדול, ורק אז מחפשים את האמצעי.',steps:[`מסדרים: ${m(s.join(', '))}`,st]};}
+ if(k==2){const v=shuf(Array.from({length:10},(_,i)=>i)).slice(0,5),a=shuf([v[0],v[0],v[0],v[1],v[1],v[2],v[3],v[4]]);
+  const cnt=v.map(x=>`${m(x)} – ${pc(a.filter(y=>y==x).length)}`).join(', ');
+  return{text:`מספר השערים שהבקיעה קבוצה ב-8 משחקים: ${m(a.join(', '))}. מה השכיח?`,ans:v[0],hint:'השכיח הוא הערך שמופיע הכי הרבה פעמים.',steps:[`סופרים: ${cnt}`,`${m(v[0])} מופיע הכי הרבה פעמים, ולכן השכיח הוא ${m(v[0])}`]};}
+ if(k==3){const a=Array.from({length:pick([6,7])},()=>ri(-5,35)),mx=Math.max(...a),mn=Math.min(...a);
+  return{text:`הטמפרטורות (במעלות) שנמדדו במשך שבוע: ${m(a.join(', '))}. מה הטווח?`,ans:mx-mn,hint:'טווח = הערך הגדול ביותר פחות הערך הקטן ביותר.',steps:[`הגדול ביותר: ${m(mx)}, הקטן ביותר: ${m(mn)}`,`טווח: ${m(`${mx} - ${par(mn)} = ${mx-mn}`)}`]};}
+ if(k==4){const vals=[0,1,2,3,4];let fr;do{fr=vals.map(()=>ri(1,9))}while(fr.filter(x=>x==Math.max(...fr)).length>1);
+  const N=sum(fr),S=sum(vals.map((v,i)=>v*fr[i])),mx=Math.max(...fr),mo=vals[fr.indexOf(mx)],w=ri(0,2);
+  const fig=`<div class="scroll"><table class="ft"><tr><th>מספר אחים</th>${vals.map(v=>`<td>${v}</td>`).join('')}</tr><tr><th>מספר תלמידים</th>${fr.map(v=>`<td>${v}</td>`).join('')}</tr></table></div>`;
+  const base='בטבלה: כמה אחים יש לתלמידי הכיתה.';
+  if(w==0)return{text:`${base} כמה תלמידים יש בכיתה?`,fig,ans:N,hint:'מחברים את השורה התחתונה (השכיחויות).',steps:[m(`${fr.join(' + ')} = ${N}`)]};
+  if(w==1)return{text:`${base} מה השכיח של מספר האחים?`,fig,ans:mo,hint:'השכיח הוא הערך מהשורה העליונה שהשכיחות שלו הכי גבוהה. לא מספר הפעמים עצמו!',steps:[`השכיחות הגבוהה ביותר היא ${m(mx)}`,`היא שייכת לערך ${m(mo)}, ולכן השכיח הוא ${m(mo)}`]};
+  return{text:`${base} מה הממוצע של מספר האחים? (אפשר לעגל)`,fig,ans:S/N,tol:.06,hint:'כופלים כל ערך בשכיחות שלו, מחברים, ומחלקים במספר התלמידים.',steps:[`ערך × שכיחות: ${m(`${vals.map((v,i)=>`${v}×${fr[i]}`).join(' + ')} = ${S}`)}`,`מספר התלמידים: ${m(`${fr.join(' + ')} = ${N}`)}`,`ממוצע: ${m(`${S} ÷ ${N} ≈ ${f(S/N)}`)}`]};}
+ if(k==5){let a,M,x;do{a=Array.from({length:4},()=>ri(60,98));M=ri(72,90);x=5*M-sum(a)}while(x<45||x>100);
+  return{text:`הממוצע של 5 ציונים הוא ${m(M)}. ארבעה מהם: ${m(a.join(', '))}. מה הציון החמישי?`,ans:x,hint:'אם יודעים את הממוצע של 5 ציונים, אפשר לחשב את הסכום של כולם.',steps:[`סכום כל החמישה: ${m(`${M} × 5 = ${5*M}`)}`,`סכום הארבעה: ${m(`${a.join(' + ')} = ${sum(a)}`)}`,`הציון החסר: ${m(`${5*M} - ${sum(a)} = ${x}`)}`]};}
+ const cat=['כדורגל','כדורסל','שחייה','טניס','ריצה'],cn=cat.map(()=>ri(2,12)),w=ri(0,1),i=ri(0,4);let j;do{j=ri(0,4)}while(j==i||cn[j]==cn[i]);
+ const fig=bars(cat,cn),tx='בגרף: הספורט האהוב על תלמידי הכיתה.';
+ if(w==0)return{text:`${tx} כמה תלמידים השתתפו בסקר?`,fig,ans:sum(cn),hint:'קוראים את הגובה של כל עמודה ומחברים.',steps:[`קוראים מהגרף: ${cat.map((c,k)=>`${c} ${m(cn[k])}`).join(', ')}`,`סכום: ${m(`${cn.join(' + ')} = ${sum(cn)}`)}`]};
+ const hi=cn[i]>cn[j]?i:j,lo=hi==i?j:i;
+ return{text:`${tx} בכמה תלמידים יותר בחרו ב${cat[hi]} מאשר ב${cat[lo]}?`,fig,ans:cn[hi]-cn[lo],hint:'קוראים את הגובה של שתי העמודות ומחסרים.',steps:[`${cat[hi]}: ${m(cn[hi])}, ${cat[lo]}: ${m(cn[lo])}`,m(`${cn[hi]} - ${cn[lo]} = ${cn[hi]-cn[lo]}`)]};
+}
+
+/* ---------- 3. משוואות ---------- */
+const X=k=>({t:'x',k}),C=k=>({t:'c',k}),B=(k,b)=>({t:'b',k,b});
+const ET=[
+ ()=>[[X(nz(-9,9)),C(nz(-20,20))],[C(ri(-30,30))]],
+ ()=>[[X(nz(-9,9)),C(nz(-15,15))],[X(nz(-9,9)),C(nz(-15,15))]],
+ ()=>[[B(nz(-6,6),nz(-8,8))],[C(ri(-40,40))]],
+ ()=>[[B(nz(-5,6),nz(-8,8)),X(nz(-6,6))],[C(ri(-40,40))]],
+ ()=>[[B(nz(-5,6),nz(-8,8))],[B(nz(-5,6),nz(-8,8))]],
+ ()=>[[B(ri(2,5),nz(-6,6)),B(nz(-4,4),nz(-6,6))],[C(ri(-40,40))]],
+ ()=>[[X(nz(-6,8)),C(nz(-12,12)),X(nz(-6,6))],[C(nz(-12,12)),X(nz(-6,6))]]
+];
+const tS=p=>p.t=='x'?(p.k==1?'x':p.k==-1?'-x':p.k+'x'):p.t=='c'?''+p.k:(p.k==1?'':p.k==-1?'-':p.k)+'(x'+(p.b<0?' - '+(-p.b):' + '+p.b)+')';
+const ex=ps=>ps.map((p,i)=>{const s=tS(p);return i==0?s:s[0]=='-'?' - '+s.slice(1):' + '+s}).join('');
+const xp=ps=>ps.flatMap(p=>p.t=='b'?[X(p.k),C(p.k*p.b)]:[p]);
+const sd=ps=>{let a=0,b=0;for(const p of xp(ps)){if(p.t=='x')a+=p.k;else b+=p.k}return[a,b]};
+function t3(){
+ for(let z=0;z<1000;z++){
+  const [L,R]=pick(ET)(),[la,lc]=sd(L),[ra,rc]=sd(R),K=la-ra,M=rc-lc,hb=[...L,...R].some(p=>p.t=='b');
+  if(!K||M%K||Math.abs(M/K)>12||(K==1&&!hb))continue;
+  const x=M/K+0,eq=(a,b)=>m(ex(a)+' = '+ex(b)),st=[];
+  if(hb)st.push(`פותחים סוגריים (כופלים את המספר שלפני הסוגריים בכל איבר שבתוכם): ${eq(xp(L),xp(R))}`);
+  st.push(`מעבירים אגפים (ומחליפים סימן!): איברים עם x לצד אחד, מספרים לצד השני, ומכנסים: ${m(`${tS(X(K))} = ${M}`)}`);
+  if(K!=1)st.push(`מחלקים ב-${m(K)}: ${m(`x = ${M} ÷ ${par(K)} = ${x}`)}`);
+  st.push(`בדיקה: מציבים ${m('x = '+x)}, ושני האגפים יוצאים ${m(la*x+lc)}`);
+  return{text:'פתרו את המשוואה:',fig:`<div class="eq">${eq(L,R)}</div>`,ans:x,hint:hb?'קודם פותחים סוגריים, אחר כך מעבירים אגפים ומכנסים, ובסוף מחלקים במקדם של x.':'מעבירים אגפים (ומחליפים סימן), מכנסים, ואז מחלקים במקדם של x.',steps:st,pre:'x ='};
+ }
+ return t3();
+}
+
+/* ---------- 4. גליל ---------- */
+function cyl(rl,hl){const d=rl[0]=='d';
+ return `<svg class="fig" viewBox="0 0 290 220" dir="ltr" style="max-width:290px"><path d="M50 40 V180 A70 18 0 0 0 190 180 V40" class="sh"/><path d="M50 180 A70 18 0 0 1 190 180" fill="none" stroke="currentColor" stroke-dasharray="5 5" opacity=".55"/><ellipse cx="120" cy="40" rx="70" ry="18" class="sh2"/>${d?'<line x1="50" y1="40" x2="190" y2="40" class="acc"/>':'<line x1="120" y1="40" x2="190" y2="40" class="acc"/><circle cx="120" cy="40" r="3.5" class="dot"/>'}<text x="${d?120:155}" y="33" text-anchor="middle" class="lb">${rl}</text><line x1="212" y1="40" x2="212" y2="180" class="acc"/><line x1="205" y1="40" x2="219" y2="40" class="acc"/><line x1="205" y1="180" x2="219" y2="180" class="acc"/><text x="224" y="115" class="lb">${hl}</text></svg>`}
+function circ(l){const d=l[0]=='d';return `<svg class="fig" viewBox="0 0 240 200" dir="ltr" style="max-width:230px"><circle cx="120" cy="100" r="80" class="sh2"/>${d?'<line x1="40" y1="100" x2="200" y2="100" class="acc"/>':'<line x1="120" y1="100" x2="200" y2="100" class="acc"/>'}<circle cx="120" cy="100" r="3.5" class="dot"/><text x="${d?120:160}" y="90" text-anchor="middle" class="lb">${l}</text></svg>`}
+function t4(){
+ const r=ri(2,9),h=ri(3,14),D=Math.random()<.35,k=ri(0,7),ap=n=>f(n*Math.PI);
+ const giv=D?`קוטר בסיס ${m(2*r)} ס"מ`:`רדיוס בסיס ${m(r)} ס"מ`,pre=D?[`שימו לב: נתון הקוטר. הרדיוס הוא חצי ממנו: ${m(`${2*r} ÷ 2 = ${r}`)}`]:[],fig=cyl(D?`d = ${2*r}`:`r = ${r}`,`h = ${h}`),A={rel:.01,tol:.6};
+ if(k>5){const cg=D?`קוטר ${m(2*r)} ס"מ`:`רדיוס ${m(r)} ס"מ`,cf=circ(D?`d = ${2*r}`:`r = ${r}`);
+  if(k==6)return{rel:.01,tol:.6,text:`למעגל ${cg}. מה היקף המעגל?`,unit:'ס"מ',fig:cf,ans:2*Math.PI*r,hint:'היקף מעגל = 2 · π · r (או π · d)',steps:[...pre,m('P = 2 · π · r'),m(`2 × π × ${r} = ${2*r}π ≈ ${ap(2*r)}`)]};
+  return{rel:.01,tol:.6,text:`למעגל ${cg}. מה שטח המעגל?`,unit:'סמ"ר',fig:cf,ans:Math.PI*r*r,hint:'שטח מעגל = π · r². קודם רדיוס בריבוע, אחר כך כפול π.',steps:[...pre,m('S = π · r²'),m(`π × ${r}² = π × ${r*r} = ${r*r}π ≈ ${ap(r*r)}`)]};}
+ if(k==0)return{...A,text:`לגליל ${giv} וגובה ${m(h)} ס"מ. מה נפח הגליל?`,unit:'סמ"ק',fig,ans:Math.PI*r*r*h,hint:'נפח גליל = שטח הבסיס × הגובה = π · r² · h',steps:[...pre,m('V = π · r² · h'),m(`π × ${r}² × ${h} = ${r*r*h}π ≈ ${ap(r*r*h)}`)]};
+ if(k==1)return{...A,text:`לגליל ${giv} וגובה ${m(h)} ס"מ. מה שטח המעטפת?`,unit:'סמ"ר',fig,ans:2*Math.PI*r*h,hint:'אם פורשים את המעטפת מקבלים מלבן: האורך שלו הוא היקף הבסיס (2πr) והרוחב הוא הגובה.',steps:[...pre,`מעטפת = היקף הבסיס × גובה: ${m('2π · r · h')}`,m(`2 × π × ${r} × ${h} = ${2*r*h}π ≈ ${ap(2*r*h)}`)]};
+ if(k==2)return{...A,text:`לגליל ${giv} וגובה ${m(h)} ס"מ. מה שטח הפנים של הגליל?`,unit:'סמ"ר',fig,ans:2*Math.PI*r*r+2*Math.PI*r*h,hint:'שטח פנים = שני בסיסים (עיגולים) + מעטפת.',steps:[...pre,`בסיס אחד: ${m(`π × ${r}² = ${r*r}π`)}, ושני בסיסים: ${m(`${2*r*r}π`)}`,`מעטפת: ${m(`2π × ${r} × ${h} = ${2*r*h}π`)}`,`שטח פנים: ${m(`${2*r*r}π + ${2*r*h}π = ${2*r*r+2*r*h}π ≈ ${ap(2*r*r+2*r*h)}`)}`]};
+ if(k==3)return{...A,text:`לגליל ${giv}. מה שטח הבסיס שלו?`,unit:'סמ"ר',fig,ans:Math.PI*r*r,hint:'הבסיס הוא עיגול: שטח = π · r²',steps:[...pre,m(`π × ${r}² = ${r*r}π ≈ ${ap(r*r)}`)]};
+ if(k==4)return{text:`נפח של גליל הוא ${m(r*r*h+'π')} סמ"ק, ורדיוס הבסיס שלו ${m(r)} ס"מ. מה גובה הגליל?`,unit:'ס"מ',fig:cyl(`r = ${r}`,'h = ?'),ans:h,hint:'מציבים בנוסחת הנפח את מה שידוע. ה-π מצטמצם משני הצדדים.',steps:[m('V = π · r² · h'),m(`${r*r*h}π = π × ${r}² × h = ${r*r}π × h`),m(`h = ${r*r*h} ÷ ${r*r} = ${h}`)]};
+ return{text:`שטח המעטפת של גליל הוא ${m(2*r*h+'π')} סמ"ר, וגובהו ${m(h)} ס"מ. מה רדיוס הבסיס?`,unit:'ס"מ',fig:cyl('r = ?',`h = ${h}`),ans:r,hint:'מציבים בנוסחת המעטפת 2π · r · h. ה-π מצטמצם.',steps:[m('S = 2π · r · h'),m(`${2*r*h}π = 2π × r × ${h} = ${2*h}π × r`),m(`r = ${2*r*h} ÷ ${2*h} = ${r}`)]};
+}
+
+/* ---------- 5. מערכת צירים ופיתגורס ---------- */
+const TR=[[3,4,5],[4,3,5],[6,8,10],[8,6,10],[5,12,13],[12,5,13],[9,12,15],[8,15,17]];
+function tri(a,b,la,lb,lc){const s=Math.min(190/a,130/b),x0=50,y0=165,x1=x0+a*s,y1=y0-b*s;
+ return `<svg class="fig" viewBox="0 0 280 200" dir="ltr"><polygon points="${x0},${y0} ${x1},${y0} ${x0},${y1}" class="sh"/><path d="M${x0} ${y0-14} h14 v14" fill="none" stroke="currentColor"/><text x="${(x0+x1)/2}" y="${y0+22}" text-anchor="middle" class="lb">${la}</text><text x="${x0-10}" y="${(y0+y1)/2+5}" text-anchor="end" class="lb">${lb}</text><text x="${(x0+x1)/2+12}" y="${(y0+y1)/2-6}" class="lb">${lc}</text></svg>`}
+function grid(pts,poly,dash){const u=13,o=150,gx=x=>o+x*u,gy=y=>o-y*u;let g='';
+ for(let i=-10;i<=10;i++){g+=`<line x1="${gx(i)}" y1="${gy(-10)}" x2="${gx(i)}" y2="${gy(10)}" class="gl"/><line x1="${gx(-10)}" y1="${gy(i)}" x2="${gx(10)}" y2="${gy(i)}" class="gl"/>`;if(i&&i%2==0)g+=`<text x="${gx(i)}" y="${o+14}" text-anchor="middle" class="muted">${i}</text><text x="${o-5}" y="${gy(i)+4}" text-anchor="end" class="muted">${i}</text>`}
+ g+=`<line x1="${gx(-10)}" y1="${o}" x2="${gx(10)}" y2="${o}" class="ax"/><line x1="${o}" y1="${gy(-10)}" x2="${o}" y2="${gy(10)}" class="ax"/><text x="${gx(10)+3}" y="${o+4}" class="muted">x</text><text x="${o}" y="${gy(10)-5}" text-anchor="middle" class="muted">y</text>`;
+ if(poly)g+=`<polygon points="${pts.map(p=>gx(p[1])+','+gy(p[2])).join(' ')}" class="shp"/>`;
+ if(dash){const [A,B]=pts;g+=`<polyline points="${gx(A[1])},${gy(A[2])} ${gx(B[1])},${gy(A[2])} ${gx(B[1])},${gy(B[2])}" fill="none" stroke="var(--red)" stroke-width="2" stroke-dasharray="5 4"/>`}
+ pts.forEach(p=>{g+=`<circle cx="${gx(p[1])}" cy="${gy(p[2])}" r="4.5" class="dot"/><text x="${gx(p[1])+7}" y="${gy(p[2])-7}" class="lb">${p[0]}</text>`});
+ return `<svg class="fig" viewBox="0 0 310 310" dir="ltr" style="max-width:360px">${g}</svg>`}
+function trap(T,Bt,H,showQ){const s=Math.min(220/Bt,140/H),x0=34,y0=170,xb=x0+Bt*s,xt=x0+T*s,yt=y0-H*s;
+ return `<svg class="fig" viewBox="0 0 290 200" dir="ltr"><polygon points="${x0},${y0} ${xb},${y0} ${xt},${yt} ${x0},${yt}" class="sh"/><line x1="${xt}" y1="${yt}" x2="${xt}" y2="${y0}" stroke="currentColor" stroke-dasharray="4 4" opacity=".55"/><path d="M${x0} ${y0-12} h12 v12" fill="none" stroke="currentColor"/><text x="${(x0+xt)/2}" y="${yt-8}" text-anchor="middle" class="lb">${T}</text><text x="${(x0+xb)/2}" y="${y0+21}" text-anchor="middle" class="lb">${Bt}</text><text x="${x0-6}" y="${(y0+yt)/2+5}" text-anchor="end" class="lb">${H}</text>${showQ?`<text x="${(xb+xt)/2+10}" y="${(y0+yt)/2}" class="lb">?</text>`:''}</svg>`}
+function cut(W,H,a,b){const s=Math.min(230/W,145/H),x0=30,y0=175,p=(x,y)=>`${x0+x*s},${y0-y*s}`;
+ return `<svg class="fig" viewBox="0 0 290 205" dir="ltr"><polyline points="${p(W-a,H)} ${p(W,H)} ${p(W,H-b)}" fill="none" stroke="currentColor" stroke-dasharray="5 5" opacity=".55"/><polygon points="${p(0,0)} ${p(W,0)} ${p(W,H-b)} ${p(W-a,H)} ${p(0,H)}" class="sh"/><text x="${x0+W*s/2}" y="${y0+21}" text-anchor="middle" class="lb">${W}</text><text x="${x0-6}" y="${y0-H*s/2+5}" text-anchor="end" class="lb">${H}</text><text x="${x0+(W-a/2)*s}" y="${y0-H*s-7}" text-anchor="middle" class="lb" style="fill:var(--red)">${a}</text><text x="${x0+W*s+6}" y="${y0-(H-b/2)*s+5}" class="lb" style="fill:var(--red)">${b}</text></svg>`}
+function t5(){
+ const k=ri(0,6);
+ if(k==0){
+  if(Math.random()<.35){const a=ri(2,9),b=ri(2,9),s=a*a+b*b,c=Math.sqrt(s);if(Number.isInteger(c))return t5();const c1=Math.round(c*10)/10;
+   return{text:`במשולש ישר-זווית אורכי הניצבים הם ${m(a)} ס"מ ו-${m(b)} ס"מ. מה אורך היתר? (עגלו לספרה אחת אחרי הנקודה)`,fig:tri(a,b,a,b,'?'),ans:c,tol:.06,unit:'ס"מ',hint:'משפט פיתגורס: ניצב² + ניצב² = יתר². בסוף מוציאים שורש במחשבון.',steps:[m('a² + b² = c²'),m(`${a}² + ${b}² = ${a*a} + ${b*b} = ${s}`),m(`c = √${s} ≈ ${f(c1)}`)]};}
+  const [a,b,c]=pick(TR);
+  return{text:`במשולש ישר-זווית אורכי הניצבים הם ${m(a)} ס"מ ו-${m(b)} ס"מ. מה אורך היתר?`,fig:tri(a,b,a,b,'?'),ans:c,unit:'ס"מ',hint:'משפט פיתגורס: ניצב² + ניצב² = יתר²',steps:[m('a² + b² = c²'),m(`${a}² + ${b}² = ${a*a} + ${b*b} = ${c*c}`),m(`c = √${c*c} = ${c}`)]};}
+ if(k==1){const [a,b,c]=pick(TR);
+  return{text:`במשולש ישר-זווית היתר הוא ${m(c)} ס"מ ואחד הניצבים ${m(a)} ס"מ. מה אורך הניצב השני?`,fig:tri(a,b,a,'?',c),ans:b,unit:'ס"מ',hint:'היתר הוא הצלע הארוכה, מול הזווית הישרה. כאן מחסרים: יתר² פחות ניצב².',steps:[m(`${a}² + b² = ${c}²`),m(`b² = ${c*c} - ${a*a} = ${b*b}`),m(`b = √${b*b} = ${b}`)]};}
+ if(k==2){let x1,y1,x2,y2,dx,dy,d;do{[dx,dy,d]=pick(TR.slice(0,4));x1=ri(-9,9);y1=ri(-9,9);x2=x1+pick([1,-1])*dx;y2=y1+pick([1,-1])*dy}while(Math.abs(x2)>9||Math.abs(y2)>9);
+  return{text:`מה המרחק בין הנקודות ${P('A',x1,y1)} ו-${P('B',x2,y2)}?`,fig:grid([['A',x1,y1],['B',x2,y2]]),ans:d,hint:'ציירו משולש ישר-זווית: ניצב אחד הוא ההפרש בין שיעורי ה-x, והשני ההפרש בין שיעורי ה-y.',steps:[`ההפרש בין שיעורי ה-x: ${m(`|${x2} - ${par(x1)}| = ${dx}`)}`,`ההפרש בין שיעורי ה-y: ${m(`|${y2} - ${par(y1)}| = ${dy}`)}`,`אלה הניצבים, והמרחק הוא היתר: ${m(`√(${dx}² + ${dy}²) = √${d*d} = ${d}`)}`]};}
+ if(k==3){let x1,x2,x3,y0,y3,bs,h;do{y0=ri(-8,7);x1=ri(-9,3);bs=ri(3,12);x2=x1+bs;x3=ri(-9,9);h=ri(2,9)*pick([1,-1]);y3=y0+h}while(x2>9||Math.abs(y3)>9);
+  const ah=Math.abs(h);
+  return{text:`מה שטח המשולש שקדקודיו ${P('A',x1,y0)}, ${P('B',x2,y0)} ו-${P('C',x3,y3)}?`,fig:grid([['A',x1,y0],['B',x2,y0],['C',x3,y3]],1),ans:bs*ah/2,unit:'יח"ר',hint:'חפשו צלע ששתי הנקודות שלה עם אותו y. היא הבסיס, והגובה הוא המרחק של הקדקוד השלישי ממנה.',steps:[`לנקודות A ו-B אותו y, ולכן ${m('AB')} אופקית. אורכה: ${m(`${x2} - ${par(x1)} = ${bs}`)}`,`הגובה הוא המרחק של C מהקו: ${m(`|${y3} - ${par(y0)}| = ${ah}`)}`,`שטח: ${m(`${bs} × ${ah} ÷ 2 = ${f(bs*ah/2)}`)}`]};}
+ if(k==4){let x1,x2,y1,y2;do{x1=ri(-9,5);x2=x1+ri(3,12);y1=ri(-9,5);y2=y1+ri(3,10)}while(x2>9||y2>9);
+  const W=x2-x1,H=y2-y1,w=ri(0,3),bs=`${m('ABCD')} הוא מלבן. ${P('A',x1,y1)}, ${P('B',x2,y1)}, ${P('C',x2,y2)}.`;
+  if(w<2)return{text:`${bs} מה שיעור ה-${w?'y':'x'} של הקדקוד D?`,fig:grid([['A',x1,y1],['B',x2,y1],['C',x2,y2]]),ans:w?y2:x1,hint:'D מחובר גם ל-A וגם ל-C. סמנו את הנקודות ובדקו עם מי הוא "באותו קו".',steps:[`הצלע ${m('AD')} אנכית, ולכן ל-D אותו x כמו ל-A: ${m(x1)}`,`הצלע ${m('DC')} אופקית, ולכן ל-D אותו y כמו ל-C: ${m(y2)}`,`כלומר ${P('D',x1,y2)}`]};
+  const pts=[['A',x1,y1],['B',x2,y1],['C',x2,y2],['D',x1,y2]],st=[`אורך: ${m(`${x2} - ${par(x1)} = ${W}`)}`,`רוחב: ${m(`${y2} - ${par(y1)} = ${H}`)}`];
+  if(w==2)return{text:`${bs} מה היקף המלבן?`,fig:grid(pts,1),ans:2*(W+H),unit:'יח"א',hint:'מוצאים אורך ורוחב לפי הפרשי השיעורים.',steps:[...st,`היקף: ${m(`2 × (${W} + ${H}) = ${2*(W+H)}`)}`]};
+  return{text:`${bs} מה שטח המלבן?`,fig:grid(pts,1),ans:W*H,unit:'יח"ר',hint:'מוצאים אורך ורוחב לפי הפרשי השיעורים.',steps:[...st,`שטח: ${m(`${W} × ${H} = ${W*H}`)}`]};}
+ if(k==5){const [dx,H,c]=pick([[3,4,5],[4,3,5],[6,8,10],[8,6,10],[5,12,13],[9,12,15]]),T=ri(3,10),Bt=T+dx,ar=Math.random()<.5,fig=trap(T,Bt,H,!ar),bs=`בטרפז ישר-הזווית שבציור הבסיסים הם ${m(T)} ס"מ ו-${m(Bt)} ס"מ, והגובה ${m(H)} ס"מ.`;
+  if(ar)return{text:`${bs} מה שטח הטרפז?`,fig,ans:(T+Bt)*H/2,unit:'סמ"ר',hint:'שטח טרפז = (בסיס + בסיס) × גובה ÷ 2',steps:[m(`(${T} + ${Bt}) × ${H} ÷ 2 = ${f((T+Bt)*H/2)}`)]};
+  return{text:`${bs} מה היקף הטרפז?`,fig,ans:T+Bt+H+c,unit:'ס"מ',hint:'חסרה הצלע המשופעת. מורידים גובה, נוצר משולש ישר-זווית, ואז פיתגורס.',steps:[`מורידים גובה ונוצר משולש ישר-זווית עם ניצבים ${m(H)} ו-${m(`${Bt} - ${T} = ${dx}`)}`,`הצלע המשופעת: ${m(`√(${H}² + ${dx}²) = √${c*c} = ${c}`)}`,`היקף: ${m(`${T} + ${Bt} + ${H} + ${c} = ${T+Bt+H+c}`)}`]};}
+ const [a,b,c]=pick([[3,4,5],[4,3,5],[6,8,10],[8,6,10]]),W=ri(a+4,16),H=ri(b+3,14),ar=Math.random()<.5,fig=cut(W,H,a,b);
+ const bs=`ממלבן שאורכו ${m(W)} ס"מ ורוחבו ${m(H)} ס"מ חתכו בפינה משולש ישר-זווית עם ניצבים ${m(a)} ו-${m(b)} ס"מ (ראו ציור).`;
+ if(ar)return{text:`${bs} מה שטח הצורה שנשארה?`,fig,ans:W*H-a*b/2,unit:'סמ"ר',hint:'שטח הצורה = שטח המלבן פחות שטח המשולש שנחתך.',steps:[`שטח המלבן: ${m(`${W} × ${H} = ${W*H}`)}`,`שטח המשולש שנחתך: ${m(`${a} × ${b} ÷ 2 = ${f(a*b/2)}`)}`,`נשאר: ${m(`${W*H} - ${f(a*b/2)} = ${f(W*H-a*b/2)}`)}`]};
+ const pr=W+H+(W-a)+(H-b)+c;
+ return{text:`${bs} מה היקף הצורה שנשארה?`,fig,ans:pr,unit:'ס"מ',hint:'בהיקף לא מחסרים את המשולש! במקום הפינה נוספה צלע משופעת. מוצאים אותה בפיתגורס.',steps:[`הצלע החדשה היא היתר של המשולש: ${m(`√(${a}² + ${b}²) = ${c}`)}`,`הצלעות שהתקצרו: ${m(`${W} - ${a} = ${W-a}`)} ו-${m(`${H} - ${b} = ${H-b}`)}`,`היקף: ${m(`${W} + ${H} + ${W-a} + ${H-b} + ${c} = ${pr}`)}`]};
+}
+
+/* ---------- האפליקציה ---------- */
+const TOP=[
+ {id:'p',n:1,name:'אחוזים ויחס',sub:'חישוב אחוז, התייקרות והוזלה, יחס ופתרון בעיות',gen:t1},
+ {id:'s',n:2,name:'סטטיסטיקה',sub:'ממוצע, חציון, שכיח, טווח, גרף וטבלת שכיחות',gen:t2,note:'עוד לא נלמד בכיתה'},
+ {id:'e',n:3,name:'משוואות',sub:'מעלה ראשונה, פתיחת סוגריים וכינוס איברים דומים',gen:t3},
+ {id:'c',n:4,name:'מעגל וגליל',sub:'היקף ושטח מעגל, נפח גליל, מעטפת ושטח פנים',gen:t4},
+ {id:'g',n:5,name:'מערכת צירים ופיתגורס',sub:'מרחק בין נקודות, שטח והיקף של צורות מורכבות',gen:t5}
+];
+const KEY='ariel-math-v1';
+let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+let S={v:'home'};
+const tp=id=>TOP.find(x=>x.id==id);
+
+function show(v){for(const id of['home','quiz','sum','learn'])$(id).hidden=id!=v;S.v=v;scrollTo(0,0)}
+function home(){
+ $('tops').innerHTML=TOP.map(t=>{const s=st[t.id]||{o:0,n:0},p=s.n?Math.round(100*s.o/s.n):0;
+  return `<div class="top"><span class="n">${t.n}</span><span><span class="t">${t.name}${t.note?`<span class="note">${t.note}</span>`:''}</span><span class="s">${t.sub}</span><span class="pg"><i style="width:${p}%"></i></span><span class="pt">${s.n?`${s.o} נכונות מתוך ${s.n} (${p}%)`:'עוד לא תרגלת'}</span><span class="acts"><button class="sec sm" data-l="${t.id}">חזרה והדגמות</button><button class="pri sm" data-t="${t.id}">תרגול ←</button></span></span></div>`}).join('');
+ show('home')}
+function meta(){$('meta').textContent=S.ex?`שאלה ${S.ex.i+1} מתוך ${S.ex.list.length}`:(S.streak?`רצף נכונות: ${S.streak}`:'')}
+function newQ(){const tid=S.ex?S.ex.list[S.ex.i]:S.t,q=tp(tid).gen();q.tid=tid;S.q=q;S.tries=0;S.done=false;S.gv=[];renderQ();show('quiz');try{$('ans').focus({preventScroll:true})}catch(e){}}
+function fb(c,h){const e=$('fb');e.className=c;e.innerHTML=h;e.hidden=false}
+function renderQ(){const q=S.q;
+ $('qtag').textContent=tp(q.tid).name;$('qtext').innerHTML=q.text;$('qfig').innerHTML=q.fig||'';$('pin').hidden=!q.rel;$('unit').textContent=q.unit||'';
+ $('ans').value='';$('hint').innerHTML='<b>רמז:</b> '+q.hint;$('hint').hidden=true;$('fb').hidden=true;$('solw').hidden=true;$('next').hidden=true;$('chk').hidden=false;$('hintb').hidden=!!S.ex;meta()}
+function check(e){e.preventDefault();if(S.done){next();return}
+ const raw=$('ans').value.trim().replace(/[−–]/g,'-').replace(/[₪%\s]/g,'').replace(',','.');
+ if(!raw||isNaN(+raw)){fb('no','צריך לכתוב מספר.');return}
+ (S.gv=S.gv||[]).push(raw);const u=+raw,q=S.q,ok=Math.abs(u-q.ans)<=Math.max(q.tol??.01,(q.rel||0)*Math.abs(q.ans));S.tries++;
+ if(ok)return fin(true);
+ if(!S.ex&&S.tries<2){fb('no','לא בדיוק. נסה שוב, או לחץ על "רמז".');$('ans').select();return}
+ fin(false)}
+function fin(ok){S.done=true;S.ok=ok;const q=S.q,first=ok&&S.tries==1,s=st[q.tid]||(st[q.tid]={o:0,n:0});s.n++;if(first)s.o++;save();
+ if(S.ex)S.ex.r.push([q.tid,first]);else S.streak=first?(S.streak||0)+1:0;logAtt(q,(S.gv||[]).join(' , '),ok,first);drawDone()}
+function drawDone(){const q=S.q;
+ fb(S.ok?'ok':'no',S.ok?(S.tries==1?'נכון!':'נכון, בניסיון השני.'):`התשובה הנכונה: ${m(f(q.ans))} ${q.unit||''}`);
+ $('sol').innerHTML='<li>'+q.steps.join('</li><li>')+'</li>';$('solw').hidden=false;$('chk').hidden=true;$('hintb').hidden=true;
+ $('next').hidden=false;$('next').textContent=S.ex&&S.ex.i==S.ex.list.length-1?'לתוצאות ←':'שאלה הבאה ←';meta()}
+function next(){if(S.ex){S.ex.i++;if(S.ex.i>=S.ex.list.length){summary();return}}newQ()}
+function startExam(){S.ex={list:shuf(['p','p','s','s','e','e','c','c','g','g']),i:0,r:[]};newQ()}
+function summary(){const r=S.ex.r,ok=r.filter(x=>x[1]).length;
+ $('score').innerHTML=`${ok}<small> / ${r.length}</small>`;
+ $('srows').innerHTML=TOP.map(t=>{const a=r.filter(x=>x[0]==t.id),o=a.filter(x=>x[1]).length;return a.length?`<div class="sr"><span>${t.name}</span><span class="pg"><i style="width:${100*o/a.length}%"></i></span><b>${o}/${a.length}</b></div>`:''}).join('');
+ const weak=TOP.filter(t=>r.some(x=>x[0]==t.id&&!x[1])).map(t=>t.name);
+ $('sadv').textContent=weak.length?`כדאי לתרגל עוד: ${weak.join(', ')}.`:'מושלם! כל הנושאים בשליטה.';
+ show('sum')}
+
+$('tops').addEventListener('click',e=>{const l=e.target.closest('[data-l]');if(l){learn(l.dataset.l);return}const b=e.target.closest('[data-t]');if(b){S.ex=null;S.t=b.dataset.t;S.streak=0;newQ()}});
+$('exam').addEventListener('click',startExam);
+$('again').addEventListener('click',startExam);
+$('back').addEventListener('click',()=>{S.ex=null;home()});
+$('home2').addEventListener('click',()=>{S.ex=null;home()});
+$('af').addEventListener('submit',check);
+$('next').addEventListener('click',next);
+$('hintb').addEventListener('click',()=>{$('hint').hidden=false});
+$('neg').addEventListener('click',()=>{const i=$('ans');i.value=i.value.startsWith('-')?i.value.slice(1):'-'+i.value;i.focus()});
+let rc=0;$('reset').addEventListener('click',()=>{if(!rc){rc=1;$('reset').textContent='בטוח? לחץ שוב לאיפוס';return}st={};save();rc=0;$('reset').textContent='איפוס התקדמות';home()});
+
+const now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),dd=Math.round((new Date(2027,0,5)-t0)/864e5);
+$('days').textContent=dd>0?dd:'';$('dlab').textContent=dd>1?'ימים למבחן':dd==1?'יום למבחן':'בהצלחה!';
+
+/* ---------- חזרה והדגמות ---------- */
+function net(){return `<svg class="fig" viewBox="0 0 300 230" dir="ltr"><circle cx="150" cy="38" r="28" class="sh2"/><rect x="50" y="68" width="200" height="94" class="sh"/><circle cx="150" cy="192" r="28" class="sh2"/><text x="150" y="43" text-anchor="middle" class="lb">πr²</text><text x="150" y="197" text-anchor="middle" class="lb">πr²</text><text x="150" y="90" text-anchor="middle" class="lb">2πr</text><text x="150" y="132" text-anchor="middle" class="lb" style="fill:var(--mut)">מעטפת</text><text x="258" y="120" class="lb">h</text></svg>`}
+const Rb=(h,b)=>`<h3>${h}</h3><p>${b}</p>`;
+const Eb=(q,st,fig)=>`<div class="ex"><b>דוגמה:</b> ${q}${fig||''}<ol>${st.map(x=>`<li>${x}</li>`).join('')}</ol></div>`;
+const Tb=t=>`<div class="trap"><b>מלכודת:</b> ${t}</div>`;
+const LEARN={
+p:Rb('מה זה אחוז?',`אחוז הוא חלק אחד מתוך 100. ${m('50%')} זה חצי, ${m('25%')} זה רבע, ${m('10%')} זה עשירית, ו-${m('100%')} זה הכול.`)
+ +Rb('טריק: 10% ו-1%',`${m('10%')} = מחלקים ב-10. ${m('1%')} = מחלקים ב-100. מהם בונים כל אחוז אחר.`)+Eb(`כמה הם ${m('10%')}, ${m('20%')} ו-${m('5%')} מ-${m(350)}?`,[`${m('10%')}: ${m('350 ÷ 10 = 35')}`,`${m('20%')}: פעמיים 10%, ${m('35 × 2 = 70')}`,`${m('5%')}: חצי מ-10%, ${m('35 ÷ 2 = 17.5')}`])
+ +Rb('אחוז ממספר','מחלקים ב-100 (זה אחוז אחד) וכופלים במספר האחוזים.')+Eb(`כמה הם ${m('15%')} מ-${m(240)}?`,[m('240 ÷ 100 = 2.4'),m('2.4 × 15 = 36')])
+ +Rb('כמה אחוזים זה?',`חלק ÷ שלם, ואז כפול 100.`)+Eb(`כמה אחוזים הם ${m(18)} מתוך ${m(72)}?`,[m('18 ÷ 72 = 0.25'),m('0.25 × 100 = 25%')])
+ +Rb('התייקרות והוזלה',`התייקרות ב-${m('p%')}: כופלים ב-${m('(1 + p/100)')}. הוזלה ב-${m('p%')}: כופלים ב-${m('(1 - p/100)')}.`)+Eb(`מחיר של ${m(200)} ₪ עולה ב-${m('15%')}, או יורד ב-${m('20%')}.`,[`עלייה: ${m('200 × 1.15 = 230')}`,`ירידה: ${m('200 × 0.8 = 160')}`])
+ +Rb('מה היה המחיר המקורי?',`אחרי הנחה של ${m('p%')} נשארים ${m('(100 - p)%')} מהמחיר. מוצאים כמה זה אחוז אחד, וכופלים ב-100.`)+Eb(`אחרי הנחה של ${m('20%')} המחיר הוא ${m(160)} ₪.`,[m('80% = 160'),m('1% = 160 ÷ 80 = 2'),`${m('100% = 2 × 100 = 200')} ₪`])
+ +Rb('בכמה אחוזים השתנה המחיר?','ההפרש ÷ המחיר המקורי (הישן), ואז כפול 100.')+Eb(`המחיר עלה מ-${m(80)} ל-${m(100)}.`,[`הפרש: ${m(20)}`,m('20 ÷ 80 × 100 = 25%')])
+ +Rb('יחס',`יחס של ${m(3)} ל-${m(5)} פירושו ${m(8)} חלקים שווים. מחלקים את הכמות במספר החלקים.`)+Eb(`בכיתה ${m(32)} תלמידים. היחס בין הבנים לבנות הוא ${m(3)} ל-${m(5)}. כמה בנות?`,[m('3 + 5 = 8'),`חלק אחד: ${m('32 ÷ 8 = 4')}`,`בנות: ${m('5 × 4 = 20')}`])
+ +Tb(`הנחה של ${m('20%')} ואחריה התייקרות של ${m('20%')} לא מחזירות למחיר המקורי: ${m('100 → 80 → 96')}. כל אחוז מחושב מהמחיר שהיה באותו רגע.`),
+s:Rb('ממוצע','מחברים את כל הערכים ומחלקים במספר הערכים.')+Eb(`הנתונים: ${m('4, 7, 7, 9, 13')}`,[m('4 + 7 + 7 + 9 + 13 = 40'),m('40 ÷ 5 = 8')])
+ +Rb('חציון','קודם מסדרים מהקטן לגדול. החציון הוא האיבר שבאמצע. אם מספר האיברים זוגי, החציון הוא הממוצע של שני האמצעיים.')+Eb(`${m('4, 7, 7, 9, 13')} וגם ${m('3, 5, 8, 10')}`,[`5 איברים, האמצעי הוא השלישי: ${m(7)}`,`4 איברים, יש שני אמצעיים: ${m('(5 + 8) ÷ 2 = 6.5')}`])
+ +Rb('שכיח',`הערך שמופיע הכי הרבה פעמים. בדוגמה ${m('4, 7, 7, 9, 13')} השכיח הוא ${m(7)}.`)
+ +Rb('טווח','הערך הגדול ביותר פחות הקטן ביותר.')+Eb(`${m('4, 7, 7, 9, 13')}`,[m('13 - 4 = 9')])
+ +Rb('טבלת שכיחות','השורה העליונה היא הערכים. השורה התחתונה (השכיחות) אומרת כמה פעמים כל ערך מופיע.')+Eb('מה הממוצע ומה השכיח?',[`ערך × שכיחות: ${m('1×4 + 2×5 + 3×1 = 17')}`,`מספר הנתונים: ${m('4 + 5 + 1 = 10')}`,`ממוצע: ${m('17 ÷ 10 = 1.7')}`,`השכיחות הגבוהה ביותר (${m(5)}) שייכת לערך ${m(2)}, ולכן השכיח הוא ${m(2)}`],'<div class="scroll"><table class="ft"><tr><th>ערך</th><td>1</td><td>2</td><td>3</td></tr><tr><th>שכיחות</th><td>4</td><td>5</td><td>1</td></tr></table></div>')
+ +Rb('קריאת גרף עמודות','הגובה של כל עמודה הוא השכיחות. קוראים אותו מול הקווים של הציר.')
+ +Tb('בטבלת שכיחות השכיח הוא הערך מהשורה העליונה, לא מספר הפעמים. ובחציון, לא לשכוח לסדר קודם!'),
+e:Rb('מה זו משוואה?','משוואה היא כמו מאזניים: מה שעושים לצד אחד עושים גם לצד השני, ואז היא נשארת מאוזנת. המטרה היא להשאיר את x לבד.')
+ +Eb(m('x + 3 = 7'),[`מורידים 3 משני הצדדים: ${m('x = 7 - 3 = 4')}`])+Eb(m('4x = 20'),[`מחלקים את שני הצדדים ב-4: ${m('x = 5')}`])+Eb(m('2x - 5 = 9'),[`מוסיפים 5 לשני הצדדים: ${m('2x = 14')}`,`מחלקים ב-2: ${m('x = 7')}`])
+ +Rb('הדרך ב-5 צעדים','1. פותחים סוגריים. 2. מכנסים איברים דומים בכל צד. 3. מעבירים אגפים: איברים עם x לצד אחד ומספרים לצד השני. 4. מחלקים במקדם של x. 5. בודקים.')
+ +Eb(m('3(x - 2) + 4 = x + 8'),[`פותחים סוגריים: ${m('3x - 6 + 4 = x + 8')}`,`מכנסים: ${m('3x - 2 = x + 8')}`,`מעבירים אגפים: ${m('3x - x = 8 + 2')}, כלומר ${m('2x = 10')}`,`מחלקים ב-${m(2)}: ${m('x = 5')}`,`בדיקה: ${m('3(5 - 2) + 4 = 13')} וגם ${m('5 + 8 = 13')}`])
+ +Rb('מעבר אגף מחליף סימן',`${m('+4')} עובר לצד השני כ-${m('-4')}, ו-${m('3x')} עובר כ-${m('-3x')}.`)
+ +Rb('מינוס לפני סוגריים','המינוס נכפל בכל איבר שבתוך הסוגריים.')+Eb(m('5 - 2(x - 3) = x + 2'),[`פותחים: ${m('5 - 2x + 6 = x + 2')}`,`מכנסים: ${m('11 - 2x = x + 2')}`,`מעבירים: ${m('-2x - x = 2 - 11')}, כלומר ${m('-3x = -9')}`,`מחלקים ב-${m(-3)}: ${m('x = 3')}`])
+ +Tb(`${m('-2(x - 3)')} שווה ${m('-2x + 6')}, ולא ${m('-2x - 6')}. מינוס כפול מינוס זה פלוס.`),
+c:Rb('מעגל: רדיוס וקוטר',`הרדיוס (${m('r')}) הוא המרחק מהמרכז לשפה. הקוטר (${m('d')}) עובר דרך המרכז מצד לצד, והוא פי 2 מהרדיוס: ${m('d = 2r')}.`)+circ('r')
+ +Rb('מה זה π?',`מספר קבוע, בערך ${m('3.14')}. בכל מעגל, ההיקף גדול מהקוטר פי π. אפשר להשאיר תשובה "עם π" (למשל ${m('25π')}) או לכפול ב-${m('3.14')}.`)
+ +Rb('היקף מעגל',`האורך של הקו שמסביב: ${m('P = 2 · π · r')} (זה אותו דבר כמו ${m('π · d')}).`)+Eb(`רדיוס ${m(5)} ס"מ`,[`${m('2 × π × 5 = 10π ≈ 31.4')} ס"מ`])
+ +Rb('שטח מעגל',`כמה מקום המעגל תופס: ${m('S = π · r²')}. ${m('r²')} פירושו r כפול r.`)+Eb(`רדיוס ${m(5)} ס"מ`,[`${m('π × 5² = π × 25 = 25π ≈ 78.5')} סמ"ר`])
+ +Eb(`קוטר ${m(8)} ס"מ`,[`קודם רדיוס: ${m('8 ÷ 2 = 4')}`,`היקף: ${m('2 × π × 4 = 8π ≈ 25.1')} ס"מ`,`שטח: ${m('π × 4² = 16π ≈ 50.2')} סמ"ר`])
+ +Tb(`בשטח מעלים בריבוע את הרדיוס, לא את π ולא את הקוטר. ${m('π × 4²')} זה ${m('16π')}, לא ${m('(4π)²')}. היקף נמדד בס"מ, שטח בסמ"ר.`)
+ +Rb('ומעגל לגליל','גליל הוא שני מעגלים (הבסיסים) שמחוברים במעטפת.')
+ +Rb('איך נראה גליל פרוש','שני בסיסים עגולים, ומעטפת שהיא בעצם מלבן: האורך שלה הוא היקף הבסיס, והרוחב הוא הגובה.')+net()
+ +Rb('הנוסחאות',`נפח: ${m('V = π · r² · h')}<br>שטח מעטפת: ${m('2π · r · h')}<br>שטח פנים: ${m('2π · r² + 2π · r · h')} (שני בסיסים + מעטפת)`)
+ +Eb(`גליל עם רדיוס ${m(3)} ס"מ וגובה ${m(5)} ס"מ.`,[`נפח: ${m('π × 3² × 5 = 45π ≈ 141.3')} סמ"ק`,`מעטפת: ${m('2π × 3 × 5 = 30π ≈ 94.2')} סמ"ר`,`בסיסים: ${m('2 × π × 3² = 18π')}`,`שטח פנים: ${m('18π + 30π = 48π ≈ 150.7')} סמ"ר`],cyl('r = 3','h = 5'))
+ +Rb('שאלה הפוכה','כשנתון הנפח (או המעטפת) וחסר הגובה או הרדיוס, מציבים בנוסחה את מה שידוע. ה-π מצטמצם.')+Eb(`נפח הגליל ${m('72π')} והרדיוס ${m(3)}. מה הגובה?`,[m('72π = π × 3² × h = 9π × h'),m('h = 72 ÷ 9 = 8')])
+ +Tb('אם נתון קוטר, קודם מחלקים ב-2 כדי לקבל רדיוס. ואל תשכחו יחידות: נפח בסמ"ק, שטח בסמ"ר.'),
+g:Rb('היקף ושטח: מה ההבדל?','היקף = סכום כל הצלעות (כמו אורך גדר מסביב), ביחידות אורך (ס"מ). שטח = כמה משבצות מכסות את הצורה, ביחידות ריבועיות (סמ"ר).')
+ +Rb('נוסחאות בסיס',`מלבן: שטח ${m('a × b')}, היקף ${m('2 × (a + b)')}<br>ריבוע: שטח ${m('a²')}, היקף ${m('4a')}<br>משולש: שטח ${m('בסיס × גובה ÷ 2')} (הגובה ניצב לבסיס)<br>טרפז: שטח ${m('(בסיס + בסיס) × גובה ÷ 2')}`)
+ +Eb(`מלבן ${m('6 × 4')} ס"מ`,[`שטח: ${m('6 × 4 = 24')} סמ"ר`,`היקף: ${m('6 + 4 + 6 + 4 = 20')} ס"מ`])+Eb(`משולש עם בסיס ${m(10)} וגובה ${m(6)}`,[`שטח: ${m('10 × 6 ÷ 2 = 30')}`])
+ +Rb('ריבוע ושורש',`${m('5² = 5 × 5 = 25')}, ולהפך: ${m('√25 = 5')}. בפיתגורס צריך את שניהם.`)
+ +Rb('מערכת צירים',`כל נקודה נכתבת ${m('(x, y)')}. קודם x: כמה ימינה (שלילי = שמאלה). אחר כך y: כמה למעלה (שלילי = למטה).`)+Eb(P('A',3,-2),['3 ימינה ו-2 למטה'],grid([['A',3,-2]]))
+ +Rb('משפט פיתגורס',`רק במשולש ישר-זווית: ${m('a² + b² = c²')}. היתר ${m('c')} הוא הצלע הארוכה, מול הזווית הישרה.`)
+ +Eb(`ניצבים ${m(6)} ו-${m(8)}. מה היתר?`,[m('6² + 8² = 36 + 64 = 100'),m('c = √100 = 10')],tri(6,8,6,8,'?'))
+ +Eb(`יתר ${m(13)} וניצב ${m(5)}. מה הניצב השני?`,[m('b² = 13² - 5² = 169 - 25 = 144'),m('b = √144 = 12')])
+ +Rb('מרחק בין שתי נקודות','מציירים משולש ישר-זווית: ניצב אחד הוא ההפרש בין שיעורי ה-x, והשני ההפרש בין שיעורי ה-y. המרחק הוא היתר.')
+ +Eb(`${P('A',1,2)} ו-${P('B',4,6)}`,[`הפרש ב-x: ${m('4 - 1 = 3')}`,`הפרש ב-y: ${m('6 - 2 = 4')}`,`מרחק: ${m('√(3² + 4²) = √25 = 5')}`],grid([['A',1,2],['B',4,6]],0,1))
+ +Rb('שטח והיקף של צורות מורכבות','שטח: מפרקים לצורות פשוטות ומחברים, או מחסרים חלק שנחתך. היקף: מחברים רק את הצלעות החיצוניות. צלע משופעת מוצאים עם פיתגורס.')
+ +Eb(`ממלבן ${m('12 × 9')} נחתך בפינה משולש עם ניצבים ${m(3)} ו-${m(4)}.`,[`שטח: ${m('12 × 9 - 3 × 4 ÷ 2 = 108 - 6 = 102')}`,`צלע חדשה: ${m('√(3² + 4²) = 5')}`,`היקף: ${m('12 + 9 + 9 + 5 + 5 = 40')}`],cut(12,9,3,4))
+ +Rb('שלשות שכדאי לזכור',`${m('3, 4, 5')} · ${m('6, 8, 10')} · ${m('5, 12, 13')} · ${m('8, 15, 17')}`)
+ +Tb('בשטח של צורה עם חיתוך מחסרים, אבל בהיקף לא! במקום החיתוך נכנסת צלע חדשה.')
+};
+function learn(id){S.l=id;const t=tp(id);$('lh').textContent=t.name;$('lbody').innerHTML=LEARN[id];$('demo').innerHTML='';show('learn')}
+function demo(){const q=tp(S.l).gen();$('demo').innerHTML=`<div class="ex"><b>שאלה:</b> ${q.text}${q.fig||''}<p><b>תשובה:</b> ${m(f(q.ans))} ${q.unit||''}</p><ol>${q.steps.map(x=>`<li>${x}</li>`).join('')}</ol></div>`}
+$('lback').addEventListener('click',home);
+$('more').addEventListener('click',demo);
+$('lgo').addEventListener('click',()=>{S.ex=null;S.t=S.l;S.streak=0;newQ()});
+
+/* ---------- שמירה בגוגל שיטס ---------- */
+const SHEET_URL='';
+const QK='ariel-math-queue';
+let qu=[];try{qu=JSON.parse(localStorage.getItem(QK))||[]}catch(e){}
+const saveQ=()=>{try{localStorage.setItem(QK,JSON.stringify(qu))}catch(e){}};
+const setSync=t=>{$('sync').textContent=t};
+const ptext=q=>{const d=document.createElement('div');d.innerHTML=q.text+(q.tid=='e'?' '+(q.fig||''):'');return d.textContent.replace(/\s+/g,' ').trim().slice(0,300)};
+let busy=false;
+async function flush(){
+ if(!SHEET_URL){setSync('שמור רק במכשיר הזה');return}
+ if(busy)return;if(!qu.length){setSync('כל התשובות נשמרו');return}
+ busy=true;const batch=qu.slice(0,50);
+ try{await fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(batch)});qu=qu.slice(batch.length);saveQ();setSync(qu.length?`${qu.length} תשובות ממתינות לשליחה`:'כל התשובות נשמרו')}
+ catch(e){setSync(`${qu.length} תשובות ממתינות לשליחה`)}
+ busy=false;if(qu.length&&navigator.onLine!==false)setTimeout(flush,3000)}
+function logAtt(q,given,ok,first){qu.push({at:Date.now(),topic:tp(q.tid).name,mode:S.ex?'מבחן מעורב':'תרגול',q:ptext(q),given,ans:f(q.ans).replace('−','-')+(q.unit?' '+q.unit:''),ok,first});saveQ();flush()}
+addEventListener('online',flush);
+
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({S,a:$('ans').value}));
+function boot(d){
+ if(d&&d.S&&d.S.v=='quiz'&&d.S.q){S=d.S;renderQ();if(S.done)drawDone();$('ans').value=d.a||'';show('quiz');return}
+ if(d&&d.S&&d.S.v=='sum'&&d.S.ex){S=d.S;summary();return}
+ if(d&&d.S&&d.S.v=='learn'&&d.S.l){S=d.S;learn(S.l);return}
+ home()}
+hot?.ready?hot.ready(boot):boot(hot?.data??{});
+flush();
+}
+</script>
+</body>
+</html>
