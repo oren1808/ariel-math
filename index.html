@@ -442,7 +442,7 @@ $('more').addEventListener('click',demo);
 $('lgo').addEventListener('click',()=>{S.ex=null;S.t=S.l;S.streak=0;newQ()});
 
 /* ---------- שמירה בגוגל שיטס ---------- */
-const SHEET_URL='';
+const SHEET_URL='https://script.google.com/macros/s/AKfycbyO73pFKszHGbArmrg7OBJ4mo2b2XH7dxVXl8I40MV1uyLBT6rUkgplSpKLatJunWf_/exec';
 const QK='ariel-math-queue';
 let qu=[];try{qu=JSON.parse(localStorage.getItem(QK))||[]}catch(e){}
 const saveQ=()=>{try{localStorage.setItem(QK,JSON.stringify(qu))}catch(e){}};
